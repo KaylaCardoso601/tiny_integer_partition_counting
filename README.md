@@ -40,3 +40,10 @@ that is easier to prevent than to debug.
 `partition_count(0)` is `1`, not `0`.  The empty partition counts as one
 partition of zero, and the recurrence is built on that base case.  If you
 want the number of *non-empty* partitions, subtract one yourself.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
